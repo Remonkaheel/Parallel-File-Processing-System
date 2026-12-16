@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload File</title>
+</head>
+<body>
+    <h2>Upload CSV File</h2>
+    <input type="file" id="fileInput" />
+    <button onclick="uploadFile()">Analyze</button>
+
+    <h3>Result</h3>
+    <pre id="result">No result yet.</pre>
+
+    <script>
+        function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            if (!file) return alert("Please select a file!");
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            fetch('/api/files/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Something went wrong!");
+            });
+        }
+    </script>
+</body>
+</html>
