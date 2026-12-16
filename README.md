@@ -88,4 +88,4 @@ context-load test.
 
 ## Author
 
-Remon Kaheel — [@Remonkaheel](https://github.com/Remonkaheel)
+**Remon Kaheel** · [oremoo97@gmail.com](mailto:oremoo97@gmail.com) · [LinkedIn](https://www.linkedin.com/in/remon-kaheel-52b025264/) · [GitHub](https://github.com/Remonkaheel)
